@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JBRAVINSTORE</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div id="loading">
+    <h1>JBRAVINSTORE</h1>
+    <p>Loading...</p>
+</div>
+
+
+<!-- APLIKASI -->
+<div class="app">
+
+    <!-- SLIDE HALAMAN -->
+    <div class="pages" id="pages">
+
+
+        <!-- ================= HOME ================= -->
+        <section class="page">
+
+            <div class="header">
+
+                <h1>JBRAVINSTORE</h1>
+
+                <p>
+                    Toko Akun Game Aman & Bergaransi
+                </p>
+
+                <input 
+                type="text"
+                placeholder="Cari akun game...">
+
+            </div>
+
+
+            <!-- BANNER -->
+            <div class="banner">
+
+                <h2>
+                    🔥 SELAMAT DATANG 🔥
+                </h2>
+
+                <p>
+                    Jual Beli Akun Game Premium
+                </p>
+
+            </div>
+
+
+            <!-- MENU -->
+            <div class="menu">
+
+
+                <button onclick="goPage(1)">
+                    🎮
+                    <span>
+                        Stok Akun
+                    </span>
+                </button>
+
+
+                <a href="https://wa.me/6285894266605">
+
+                    📞
+
+                    <span>
+                        Admin
+                    </span>
+
+                </a>
+
+
+                <a href="https://wa.me/6285894266605">
+
+                    💰
+
+                    <span>
+                        Jual Akun
+                    </span>
+
+                </a>
+
+
+            </div>
+
+
+            <!-- ADMIN -->
+            <div class="admin-box">
+
+
+                <button id="loginBtn">
+
+                    🔒 Login Admin
+
+                </button>
+
+
+                <button 
+                id="addBtn"
+                style="display:none">
+
+                    ➕ Tambah Stok
+
+                </button>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ================= PRODUK ================= -->
+        <section class="page">
+
+
+            <div class="top">
+
+                <h2>
+                    🎮 STOK AKUN
+                </h2>
+
+                <p>
+                    Produk terbaru JBRAVINSTORE
+                </p>
+
+            </div>
+
+
+            <!-- DAFTAR PRODUK -->
+            <div 
+            id="produk"
+            class="produk-grid">
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ================= PROFIL ================= -->
+        <section class="page profile">
+
+
+            <div class="profile-box">
+
+
+                <h1>
+                    JBRAVINSTORE
+                </h1>
+
+
+                <p>
+                    Toko akun game terpercaya,
+                    aman, cepat dan bergaransi.
+                </p>
+
+
+                <div class="info">
+
+
+                    <h3>
+                        📞 Kontak Admin
+                    </h3>
+
+
+                    <a href="https://wa.me/6285894266605">
+
+                        0858-9426-6605
+
+                    </a>
+
+
+                </div>
+
+
+
+                <div class="info">
+
+
+                    <h3>
+                        ⭐ Layanan
+                    </h3>
+
+
+                    <p>
+
+                    ✔ Jual Akun<br>
+                    ✔ Beli Akun<br>
+                    ✔ Garansi Aman
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </div>
+
+
+    <!-- NAVIGASI BAWAH -->
+    <nav class="bottom">
+
+
+        <button onclick="goPage(0)">
+
+            🏠
+
+            <span>
+                Home
+            </span>
+
+        </button>
+
+
+
+        <button onclick="goPage(1)">
+
+            🛒
+
+            <span>
+                Produk
+            </span>
+
+        </button>
+
+
+
+        <button onclick="goPage(2)">
+
+            👤
+
+            <span>
+                Profil
+            </span>
+
+        </button>
+
+
+    </nav>
+
+
+</div>
+
+
+<!-- FORM TAMBAH PRODUK ADMIN -->
+<div 
+id="popup"
+class="popup">
+
+
+<div class="form">
+
+
+<h2>
+Tambah Stok
+</h2>
+
+
+<input 
+type="text"
+id="nama"
+placeholder="Nama Akun">
+
+
+<input 
+type="number"
+id="harga"
+placeholder="Harga">
+
+
+<textarea
+id="deskripsi"
+placeholder="Deskripsi Akun">
+</textarea>
+
+
+<label>
+Upload Maksimal 15 Foto
+</label>
+
+
+<input
+type="file"
+id="foto"
+accept="image/*"
+multiple>
+
+
+<button id="simpan">
+
+💾 Simpan Produk
+
+</button>
+
+
+<button id="tutup">
+
+❌ Batal
+
+</button>
+
+
+</div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+
+
+</body>
+</html>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#e5e7eb;
+    overflow:hidden;
+}
+
+/* LOADING */
+#loading{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg,#0066ff,#64748b);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:9999;
+}
+
+#loading h1{
+    font-size:30px;
+    margin-bottom:10px;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0.4;
+    }
+}
+
+
+/* APP */
+.app{
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+}
+
+
+/* SLIDE HALAMAN */
+.pages{
+    width:300%;
+    height:100vh;
+    display:flex;
+    transition:0.4s ease;
+}
+
+.page{
+    width:100vw;
+    height:100vh;
+    overflow-y:auto;
+    padding-bottom:90px;
+    background:#f3f4f6;
+}
+
+
+/* HEADER */
+.header{
+    background:linear-gradient(135deg,#0066ff,#3b82f6);
+    color:white;
+    padding:20px;
+    border-bottom-left-radius:25px;
+    border-bottom-right-radius:25px;
+}
+
+.header h1{
+    font-size:24px;
+}
+
+.header p{
+    margin-top:5px;
+    font-size:13px;
+}
+
+.header input{
+    margin-top:15px;
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    outline:none;
+}
+
+
+/* BANNER */
+.banner{
+    margin:15px;
+    background:linear-gradient(135deg,#1e40af,#64748b);
+    color:white;
+    padding:25px;
+    text-align:center;
+    border-radius:18px;
+    box-shadow:0 5px 12px rgba(0,0,0,.2);
+}
+
+.banner h2{
+    font-size:22px;
+}
+
+.banner p{
+    margin-top:8px;
+}
+
+
+/* MENU */
+.menu{
+    margin:15px;
+    background:white;
+    border-radius:18px;
+    padding:15px;
+    display:flex;
+    justify-content:space-around;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+.menu button,
+.menu a{
+    border:none;
+    background:none;
+    text-decoration:none;
+    color:#111;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    font-size:26px;
+}
+
+.menu span{
+    font-size:12px;
+    margin-top:5px;
+}
+
+
+/* ADMIN */
+.admin-box{
+    margin:15px;
+    display:flex;
+    gap:10px;
+}
+
+.admin-box button{
+    flex:1;
+    padding:13px;
+    border:none;
+    border-radius:12px;
+    background:#0066ff;
+    color:white;
+    font-weight:bold;
+}
+
+
+/* JUDUL PRODUK */
+.top{
+    background:linear-gradient(135deg,#0066ff,#64748b);
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.top p{
+    font-size:13px;
+    margin-top:5px;
+}
+
+
+/* GRID PRODUK */
+.produk-grid{
+    padding:15px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+
+/* CARD PRODUK */
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 3px 8px rgba(0,0,0,.15);
+}
+
+
+/* FOTO PRODUK */
+.slider{
+    width:100%;
+    height:120px;
+    overflow-x:auto;
+    display:flex;
+    scroll-snap-type:x mandatory;
+}
+
+.slider img{
+    width:100%;
+    height:120px;
+    object-fit:cover;
+    flex-shrink:0;
+    scroll-snap-align:start;
+}
+
+
+/* ISI CARD */
+.card-body{
+    padding:10px;
+}
+
+.card-body h3{
+    font-size:14px;
+}
+
+.harga{
+    color:#0066ff;
+    font-weight:bold;
+    margin:5px 0;
+}
+
+.deskripsi{
+    font-size:12px;
+    color:#555;
+}
+
+
+/* TOMBOL BELI */
+.beli{
+    width:100%;
+    margin-top:8px;
+    padding:8px;
+    border:none;
+    border-radius:10px;
+    background:#0066ff;
+    color:white;
+}
+
+
+/* PROFIL */
+.profile{
+    display:flex;
+    justify-content:center;
+    padding-top:25px;
+}
+
+.profile-box{
+    width:90%;
+    background:white;
+    padding:20px;
+    border-radius:18px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.profile-box h1{
+    color:#0066ff;
+}
+
+.profile-box p{
+    margin-top:10px;
+    line-height:1.5;
+}
+
+.info{
+    margin-top:20px;
+}
+
+.info h3{
+    margin-bottom:8px;
+}
+
+.info a{
+    color:#0066ff;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+
+/* NAV BAWAH */
+.bottom{
+    position:fixed;
+    bottom:0;
+    width:100%;
+    background:white;
+    display:flex;
+    justify-content:space-around;
+    padding:12px;
+    box-shadow:0 -3px 10px rgba(0,0,0,.15);
+}
+
+.bottom button{
+    border:none;
+    background:none;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    font-size:22px;
+}
+
+.bottom span{
+    font-size:12px;
+}
+
+
+/* POPUP ADMIN */
+.popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.form{
+    width:90%;
+    max-height:85vh;
+    overflow:auto;
+    background:white;
+    padding:20px;
+    border-radius:20px;
+}
+
+.form h2{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.form input,
+.form textarea{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:12px;
+    border:1px solid #ccc;
+}
+
+.form textarea{
+    height:90px;
+    resize:none;
+}
+
+.form button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:12px;
+    background:#0066ff;
+    color:white;
+    font-weight:bold;
+}
+
+
+/* RESPONSIVE */
+@media(max-width:360px){
+    .produk-grid{
+        grid-template-columns:1fr;
+    }
+}
+// ==========================
+// JBRAVINSTORE SCRIPT
+// ==========================
+
+// PASSWORD ADMIN
+const passwordAdmin = "JBRAVIN123";
+
+// ELEMENT
+const loading = document.getElementById("loading");
+const pages = document.getElementById("pages");
+
+const loginBtn = document.getElementById("loginBtn");
+const addBtn = document.getElementById("addBtn");
+
+const popup = document.getElementById("popup");
+const tutup = document.getElementById("tutup");
+const simpan = document.getElementById("simpan");
+
+const nama = document.getElementById("nama");
+const harga = document.getElementById("harga");
+const deskripsi = document.getElementById("deskripsi");
+const foto = document.getElementById("foto");
+
+const produk = document.getElementById("produk");
+
+
+// ==========================
+// LOADING
+// ==========================
+window.onload = () => {
+
+    setTimeout(() => {
+        loading.style.display = "none";
+    }, 1500);
+
+    tampilProduk();
+};
+
+
+// ==========================
+// PINDAH HALAMAN
+// ==========================
+let halaman = 0;
+
+function goPage(index){
+    halaman = index;
+    pages.style.transform =
+    `translateX(-${index * 100}vw)`;
+}
+
+
+// ==========================
+// SWIPE KIRI KANAN
+// ==========================
+let startX = 0;
+
+pages.addEventListener("touchstart", (e)=>{
+    startX = e.touches[0].clientX;
+});
+
+
+pages.addEventListener("touchend", (e)=>{
+
+    let endX = e.changedTouches[0].clientX;
+    let jarak = startX - endX;
+
+
+    if(jarak > 50 && halaman < 2){
+        goPage(halaman + 1);
+    }
+
+
+    if(jarak < -50 && halaman > 0){
+        goPage(halaman - 1);
+    }
+
+});
+
+
+// ==========================
+// LOGIN ADMIN
+// ==========================
+loginBtn.onclick = () => {
+
+    let pass = prompt(
+        "Masukkan Password Admin"
+    );
+
+
+    if(pass === passwordAdmin){
+
+        alert(
+            "Login Admin Berhasil"
+        );
+
+        loginBtn.style.display = "none";
+        addBtn.style.display = "block";
+
+    } else {
+
+        alert(
+            "Password Salah"
+        );
+
+    }
+
+};
+
+
+// ==========================
+// BUKA TUTUP POPUP
+// ==========================
+addBtn.onclick = () => {
+    popup.style.display = "flex";
+};
+
+
+tutup.onclick = () => {
+    popup.style.display = "none";
+};
+
+
+// ==========================
+// SIMPAN PRODUK
+// ==========================
+simpan.onclick = () => {
+
+
+    if(
+        nama.value === "" ||
+        harga.value === ""
+    ){
+        alert("Isi nama dan harga!");
+        return;
+    }
+
+
+    let files = foto.files;
+
+
+    if(files.length > 15){
+        alert(
+        "Maksimal 15 foto!"
+        );
+        return;
+    }
+
+
+    let gambar = [];
+
+
+    let selesai = 0;
+
+
+    // jika tidak ada foto
+    if(files.length === 0){
+        simpanData([]);
+        return;
+    }
+
+
+    // baca semua foto
+    for(let i = 0; i < files.length; i++){
+
+        let reader = new FileReader();
+
+
+        reader.onload = function(e){
+
+            gambar.push(
+                e.target.result
+            );
+
+            selesai++;
+
+
+            if(selesai === files.length){
+                simpanData(gambar);
+            }
+
+        };
+
+
+        reader.readAsDataURL(
+            files[i]
+        );
+
+    }
+
+};
+
+
+// ==========================
+// SIMPAN KE LOCAL STORAGE
+// ==========================
+function simpanData(gambar){
+
+
+    let data =
+    JSON.parse(
+        localStorage.getItem("produk")
+    ) || [];
+
+
+    data.push({
+
+        nama: nama.value,
+        harga: harga.value,
+        deskripsi: deskripsi.value,
+        foto: gambar
+
+    });
+
+
+    localStorage.setItem(
+        "produk",
+        JSON.stringify(data)
+    );
+
+
+    alert(
+        "Produk berhasil ditambah!"
+    );
+
+
+    // reset form
+    nama.value = "";
+    harga.value = "";
+    deskripsi.value = "";
+    foto.value = "";
+
+
+    popup.style.display = "none";
+
+
+    tampilProduk();
+
+}
+
+
+// ==========================
+// TAMPILKAN PRODUK
+// ==========================
+function tampilProduk(){
+
+
+    let data =
+    JSON.parse(
+        localStorage.getItem("produk")
+    ) || [];
+
+
+    produk.innerHTML = "";
+
+
+    if(data.length === 0){
+
+        produk.innerHTML = `
+        <p style="
+        grid-column:1/3;
+        text-align:center;
+        color:#666;">
+        Belum ada stok akun
+        </p>
+        `;
+
+        return;
+
+    }
+
+
+    data.forEach(item => {
+
+
+        let gambarHTML = "";
+
+
+        if(item.foto.length > 0){
+
+            item.foto.forEach(g => {
+
+                gambarHTML += `
+                <img src="${g}">
+                `;
+
+            });
+
+        } else {
+
+            gambarHTML = `
+            <img src="https://via.placeholder.com/300x120?text=JBRAVINSTORE">
+            `;
+
+        }
+
+
+        produk.innerHTML += `
+
+        <div class="card">
+
+
+            <div class="slider">
+                ${gambarHTML}
+            </div>
+
+
+            <div class="card-body">
+
+
+                <h3>
+                ${item.nama}
+                </h3>
+
+
+                <div class="harga">
+                Rp ${item.harga}
+                </div>
+
+
+                <div class="deskripsi">
+                ${item.deskripsi}
+                </div>
+
+
+                <button
+                class="beli"
+                onclick="
+                window.open(
+                'https://wa.me/6285894266605',
+                '_blank'
+                )
+                ">
+
+                Beli Sekarang
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+        `;
+
+
+    });
+
+}
+
+
+// ==========================
+// CEGAH DOUBLE TAP ZOOM
+// ==========================
+let lastTouch = 0;
+
+
+document.addEventListener(
+"touchend",
+function(e){
+
+let now = new Date().getTime();
+
+
+if(now - lastTouch <= 300){
+
+e.preventDefault();
+
+}
+
+
+lastTouch = now;
+
+},
+{
+passive:false
+});
